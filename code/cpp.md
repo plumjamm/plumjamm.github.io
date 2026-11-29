@@ -1,7 +1,9 @@
 ---
 layout: page
 title: 从0开始写的C++教程
+date: 2026-11-29 10:00:00 +0800
 permalink: /code/cpp/
+latest: true
 ---
 
 > 这个教程希望在我去世之前能写完QvQ
