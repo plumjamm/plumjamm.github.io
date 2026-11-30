@@ -33,6 +33,8 @@ tree_categories:
       - name: c++
         pages:
           - title: 从0开始写的C++教程
-            url: /code/cpp/
+            url: /code/cpp/1/
+          - title: 构建环境以及如何运行程序
+            url: /code/cpp/2/
   - name: 早苗の美图
   - name: 随笔

@@ -2,7 +2,7 @@
 layout: page
 title: 从0开始写的C++教程
 date: 2026-11-29 10:00:00 +0800
-permalink: /code/cpp/
+permalink: /code/cpp/1/
 latest: true
 ---
 
