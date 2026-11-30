@@ -13,13 +13,13 @@ latest: true
 ---
 
 ## 目录
-- [1. c++的编译器] {#cpp-compiler}
-- [2. 什么是编译器] {#what-is-compiler}
-- [3. 怎么选编译器] {#how-to-choose-compiler}
-- [4. 环境搭建] {#make-path}
-- [5. 编译并运行程序] {#run}
-- [6. 常见问题] {#Q-and-A}
-- [7. 常见报错] {#error}
+- [1. c++的编译器](#cpp-compiler)
+- [2. 什么是编译器](#what-is-compiler)
+- [3. 怎么选编译器](#how-to-choose-compiler)
+- [4. 环境搭建](#make-path}
+- [5. 编译并运行程序](#run)
+- [6. 常见问题](#Q-and-A)
+- [7. 常见报错](#error)
 
 ### 1. c++的编译器 {#cpp-compiler}
 
