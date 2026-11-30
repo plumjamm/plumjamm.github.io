@@ -606,7 +606,7 @@ img {
 /* ===== Chapter navigation ===== */
 .chapter-nav {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   margin-top: 40px;
   padding-top: 24px;
@@ -632,10 +632,6 @@ img {
   text-decoration: none;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(31, 111, 235, 0.3);
-}
-
-.chapter-btn.next {
-  margin-left: auto;
 }
 
 /* ===== Responsive ===== */
