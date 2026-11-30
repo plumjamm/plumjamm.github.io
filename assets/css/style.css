@@ -603,6 +603,41 @@ img {
   color: #c9d1d9;
 }
 
+/* ===== Chapter navigation ===== */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #30363d;
+}
+
+.chapter-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.chapter-btn:hover {
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 111, 235, 0.3);
+}
+
+.chapter-btn.next {
+  margin-left: auto;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .layout {

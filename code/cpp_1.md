@@ -88,3 +88,7 @@ int main() {
 5. return 0 这个是函数的终点 表示这个函数返回一个0 在主函数里可以省略这个，在编译时，会默认加上这个return 0
 
 下个文档会讲解环境的构建^^
+
+<div class="chapter-nav">
+  <a class="chapter-btn next" href="/code/cpp/2/">下一章 →</a>
+</div>

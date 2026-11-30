@@ -185,3 +185,8 @@ int a = 10   // 少了分号
 ---
 
 环境搭好之后，就可以正式开始写 c++ 了，下一章我们来讲讲变量和数据类型（还有debug）^^
+
+<div class="chapter-nav">
+  <a class="chapter-btn prev" href="/code/cpp/1/">← 上一章</a>
+  <a class="chapter-btn next" href="/code/cpp/3/">下一章 →</a>
+</div>
