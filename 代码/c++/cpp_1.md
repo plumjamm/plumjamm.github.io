@@ -2,7 +2,7 @@
 layout: page
 title: 从0开始写的C++教程
 date: 2026-11-29 10:00:00 +0800
-permalink: /code/cpp/1/
+permalink: /代码/c++/1/
 latest: true
 ---
 
@@ -90,5 +90,5 @@ int main() {
 下个文档会讲解环境的构建^^
 
 <div class="chapter-nav">
-  <a class="chapter-btn next" href="/code/cpp/2/">下一章 →</a>
+  <a class="chapter-btn next" href="/代码/c++/2/">下一章 →</a>
 </div>
