@@ -46,3 +46,17 @@
   </details>
   {% endfor %}
 </nav>
+
+<div class="sidebar-latest">
+  <div class="tree-title">最新发布</div>
+  {% assign flagged = site.pages | where: "latest", true %}
+  {% assign items = site.posts | concat: flagged | sort: "date" | reverse %}
+  <ul class="post-list">
+    {% for post in items %}
+    <li>
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

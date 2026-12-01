@@ -3,15 +3,6 @@ layout: default
 title: Home
 ---
 <section class="home">
-  <h1>最新文章</h1>
-  {% assign flagged = site.pages | where: "latest", true %}
-  {% assign items = site.posts | concat: flagged | sort: "date" | reverse %}
-  <ul class="post-list">
-    {% for post in items %}
-    <li>
-      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-    </li>
-    {% endfor %}
-  </ul>
+  <h1>欢迎来到 {{ site.title }}</h1>
+  <p>这是 {{ site.author }} 的个人博客，左侧目录可以浏览各分类下的文章。</p>
 </section>
