@@ -36,5 +36,7 @@ tree_categories:
             url: /代码/c++/1/
           - title: 构建环境以及如何运行程序
             url: /代码/c++/2/
+          - title: 变量和数据类型
+            url: /代码/c++/3/
   - name: 早苗の美图
   - name: 随笔
