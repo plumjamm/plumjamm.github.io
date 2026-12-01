@@ -27,7 +27,7 @@
     <aside class="sidebar">
       {% include sidebar.html %}
     </aside>
-    <main class="container">
+    <main class="container{% if page.url == '/' %} no-overlay{% endif %}">
       {{ content }}
     </main>
   </div>

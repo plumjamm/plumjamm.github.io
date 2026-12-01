@@ -97,6 +97,12 @@ main.container {
   animation: fadeInUp 0.5s ease-out;
 }
 
+/* 首页无文章内容时不显示遮罩 */
+main.container.no-overlay {
+  background: transparent;
+  border-radius: 0;
+}
+
 h1 {
   font-size: 1.8rem;
   margin-bottom: 16px;
