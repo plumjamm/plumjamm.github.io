@@ -48,7 +48,7 @@
 </nav>
 
 <div class="sidebar-latest">
-  <div class="tree-title">最新发布</div>
+  <div class="tree-title">最新文章</div>
   {% assign flagged = site.pages | where: "latest", true %}
   {% assign items = site.posts | concat: flagged | sort: "date" | reverse %}
   <ul class="post-list">
