@@ -11,7 +11,10 @@
 <body>
   <header class="site-header">
     <div class="container">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="site-title" href="{{ '/' | relative_url }}">
+        <img class="site-logo" src="{{ '/assets/images/favicon.png' | relative_url }}" alt="logo">
+        {{ site.title }}
+      </a>
       <nav class="site-nav">
         {% for item in site.nav %}
         <a href="{{ item.url | relative_url }}">{{ item.title }}</a>

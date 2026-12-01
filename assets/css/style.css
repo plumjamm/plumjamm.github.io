@@ -65,9 +65,18 @@ a:hover {
 }
 
 .site-title {
+  display: inline-flex;
+  align-items: center;
   font-size: 1.4rem;
   font-weight: 700;
   color: #e6edf3;
+}
+
+.site-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  margin-right: 10px;
 }
 
 .site-nav a {
