@@ -13,14 +13,16 @@
     </div>
   </div>
 
-  <div class="rail-section social-card">
-    <div class="rail-title">社交</div>
-    <div class="social-links">
-      {% for item in site.social %}
-      <a class="social-link" href="{{ item.url }}" {% unless item.url contains site.url %}target="_blank" rel="noopener"{% endunless %}>
-        <span class="social-dot"></span>{{ item.title }}
-      </a>
-      {% endfor %}
+  <div class="rail-section">
+    <div class="profile-card">
+      <img class="profile-avatar" src="{{ '/assets/images/favicon.png' | relative_url }}" alt="{{ site.author }}">
+      <div class="profile-name">{{ site.author }}</div>
+      <p class="profile-desc">{{ site.description }}</p>
+      <div class="profile-links">
+        {% for item in site.social %}
+        <a class="profile-link" href="{{ item.url }}" {% if item.url contains 'http' %}target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </div>
     </div>
   </div>
 
