@@ -1,0 +1,17 @@
+<div class="rail-inner">
+  <div class="rail-section" id="toc-section">
+    <div class="rail-title">本页目录</div>
+    <nav class="toc" id="toc"></nav>
+  </div>
+
+  <div class="rail-section">
+    <div class="rail-title">标签</div>
+    <div class="tag-cloud">
+      {% for tag in site.tags %}
+      <span class="tag" title="{{ tag[0] }} ({{ tag[1] | size }} 篇)">{{ tag[0] }}<span class="tag-count">{{ tag[1] | size }}</span></span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <a class="back-top" href="#" id="back-top">↑ 回到顶部</a>
+</div>

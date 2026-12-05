@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
+  <div class="bg-decor bg-decor-left" aria-hidden="true"></div>
+  <div class="bg-decor bg-decor-right" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container">
       <a class="site-title" href="{{ '/' | relative_url }}">
@@ -30,6 +33,9 @@
     <main class="container{% if page.url == '/' %} no-overlay{% endif %}">
       {{ content }}
     </main>
+    <aside class="rail">
+      {% include rail.html %}
+    </aside>
   </div>
 
   <footer class="site-footer">
@@ -39,5 +45,6 @@
   </footer>
 
   <script src="{{ '/assets/js/lightbox.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
 </body>
 </html>

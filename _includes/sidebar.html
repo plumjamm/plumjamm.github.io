@@ -1,3 +1,13 @@
+<div class="profile-card">
+  <img class="profile-avatar" src="{{ '/assets/images/favicon.png' | relative_url }}" alt="{{ site.author }}">
+  <div class="profile-name">{{ site.author }}</div>
+  <p class="profile-desc">{{ site.description }}</p>
+  <div class="profile-links">
+    <a class="profile-link" href="https://github.com/plumjamm" target="_blank" rel="noopener">GitHub</a>
+    <a class="profile-link" href="{{ '/about/' | relative_url }}">关于</a>
+  </div>
+</div>
+
 <nav class="tree">
   <div class="tree-title">目录</div>
   {% for category in site.tree_categories %}
