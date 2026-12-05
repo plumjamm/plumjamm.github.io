@@ -10,6 +10,8 @@
   {% endfor %}
   <details class="tree-node" {% if cat_active %}open{% endif %}>
     <summary>
+      <span class="tree-caret"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      <span class="tree-icon tree-icon-folder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span>
       <span class="tree-folder-name">{{ category.name }}</span>
       {% assign cat_posts = site.categories[category.name] %}
       {% if cat_posts.size > 0 %}
@@ -19,7 +21,10 @@
     <ul class="tree-children">
       {% for post in cat_posts %}
       <li>
-        <a href="{{ post.url | relative_url }}" {% if page.url == post.url %}class="active"{% endif %}>{{ post.title }}</a>
+        <a class="tree-link{% if page.url == post.url %} active{% endif %}" href="{{ post.url | relative_url }}">
+          <span class="tree-icon tree-icon-file"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+          <span class="tree-link-text">{{ post.title }}</span>
+        </a>
       </li>
       {% endfor %}
       {% for child in category.children %}
@@ -30,12 +35,17 @@
       <li class="tree-subdir">
         <details class="tree-subnode" {% if child_active %}open{% endif %}>
           <summary>
+            <span class="tree-caret"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            <span class="tree-icon tree-icon-folder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span>
             <span class="tree-folder-name">{{ child.name }}</span>
           </summary>
           <ul class="tree-children">
             {% for pg in child.pages %}
             <li>
-              <a href="{{ pg.url | relative_url }}" {% if page.url == pg.url %}class="active"{% endif %}>{{ pg.title }}</a>
+              <a class="tree-link{% if page.url == pg.url %} active{% endif %}" href="{{ pg.url | relative_url }}">
+                <span class="tree-icon tree-icon-file"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="tree-link-text">{{ pg.title }}</span>
+              </a>
             </li>
             {% endfor %}
           </ul>

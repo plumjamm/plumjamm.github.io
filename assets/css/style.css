@@ -409,46 +409,100 @@ img {
 }
 
 /* ===== Tree ===== */
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .tree-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #8b949e;
   margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #30363d;
+  padding: 0 6px 10px;
+  border-bottom: 1px solid rgba(48, 54, 61, 0.7);
+}
+
+.tree-title::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #58a6ff, #bc8cff);
 }
 
 .tree-node {
   margin-bottom: 2px;
 }
 
-.tree-node summary {
+.tree-node summary,
+.tree-subnode summary {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   padding: 7px 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   list-style: none;
   user-select: none;
-  transition: background 0.2s ease;
+  transition: background 0.18s ease;
 }
 
-.tree-node summary:hover {
-  background: #21262d;
+.tree-node summary:hover,
+.tree-subnode summary:hover {
+  background: rgba(33, 38, 45, 0.85);
 }
 
-.tree-node summary::-webkit-details-marker {
+.tree-node summary::-webkit-details-marker,
+.tree-subnode summary::-webkit-details-marker {
   display: none;
+}
+
+/* caret */
+.tree-caret {
+  display: inline-flex;
+  align-items: center;
+  color: #6e7681;
+  transition: transform 0.22s ease, color 0.22s ease;
+  flex-shrink: 0;
+}
+
+.tree-node[open] > summary .tree-caret,
+.tree-subnode[open] > summary .tree-caret {
+  transform: rotate(90deg);
+  color: #58a6ff;
+}
+
+/* folder / file icons */
+.tree-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tree-icon-folder {
+  color: #bc8cff;
+  transition: color 0.2s ease;
+}
+
+.tree-node[open] > summary .tree-icon-folder,
+.tree-subnode[open] > summary .tree-icon-folder {
+  color: #58a6ff;
+}
+
+.tree-icon-file {
+  color: #6e7681;
 }
 
 .tree-folder-name {
   flex: 1;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #e6edf3;
   white-space: nowrap;
@@ -457,51 +511,72 @@ img {
 }
 
 .tree-count {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: #8b949e;
   background: #21262d;
-  padding: 1px 8px;
-  border-radius: 10px;
+  border: 1px solid #30363d;
+  padding: 1px 7px;
+  border-radius: 999px;
   flex-shrink: 0;
 }
 
 .tree-children {
   list-style: none;
-  margin: 4px 0 6px 20px;
-  padding: 0 0 0 10px;
-  border-left: 1px solid #30363d;
-}
-
-.tree-node[open] .tree-children {
-  animation: treeExpand 0.25s ease-out;
+  margin: 4px 0 8px 14px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(48, 54, 61, 0.55);
 }
 
 .tree-children li {
   margin: 1px 0;
 }
 
-.tree-children a {
-  display: block;
+.tree-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 8px;
   border-radius: 6px;
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   color: #8b949e;
   white-space: nowrap;
   overflow: hidden;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.tree-link-text {
+  overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.2s ease, background 0.2s ease, padding-left 0.2s ease;
 }
 
-.tree-children a:hover {
+.tree-link:hover {
   color: #58a6ff;
-  background: #21262d;
-  padding-left: 12px;
+  background: rgba(33, 38, 45, 0.7);
 }
 
-.tree-children a.active {
+.tree-link.active {
   color: #58a6ff;
   background: rgba(31, 111, 235, 0.12);
   box-shadow: inset 2px 0 0 #58a6ff;
+}
+
+.tree-link.active .tree-icon-file {
+  color: #58a6ff;
+}
+
+/* subdirectory */
+.tree-subdir {
+  margin: 2px 0;
+}
+
+.tree-subnode .tree-folder-name {
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.tree-node[open] > .tree-children,
+.tree-subnode[open] > .tree-children {
+  animation: treeExpand 0.22s ease-out;
 }
 
 @keyframes treeExpand {
@@ -513,40 +588,6 @@ img {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* ===== Tree subdirectory ===== */
-.tree-subdir {
-  margin: 2px 0;
-}
-
-.tree-subnode summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-  transition: background 0.2s ease;
-}
-
-.tree-subnode summary:hover {
-  background: #21262d;
-}
-
-.tree-subnode summary::-webkit-details-marker {
-  display: none;
-}
-
-.tree-subnode .tree-folder-name {
-  font-size: 0.88rem;
-  font-weight: 500;
-}
-
-.tree-subnode[open] .tree-children {
-  animation: treeExpand 0.25s ease-out;
 }
 
 /* ===== Profile / author card (right rail bottom) ===== */
