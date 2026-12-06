@@ -22,8 +22,8 @@
       }
       var ring = document.createElement('span');
       ring.className = 'ring';
-      // 每圈速度不同（1.6s ~ 3.2s）
-      ring.style.animationDuration = (1.6 + Math.random() * 1.6).toFixed(2) + 's';
+      // 每圈速度不同（0.9s ~ 2.1s）
+      ring.style.animationDuration = (0.9 + Math.random() * 1.2).toFixed(2) + 's';
       // 交错出发时间
       ring.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
       ripple.appendChild(ring);
