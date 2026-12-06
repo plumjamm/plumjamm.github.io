@@ -24,8 +24,8 @@
       ring.className = 'ring';
       // 每圈速度不同（0.9s ~ 2.1s）
       ring.style.animationDuration = (0.9 + Math.random() * 1.2).toFixed(2) + 's';
-      // 交错出发时间
-      ring.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
+      // 同时出发，无延迟（统一扩散）
+      ring.style.animationDelay = '0s';
       ripple.appendChild(ring);
       host.appendChild(ripple);
     }
