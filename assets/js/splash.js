@@ -3,12 +3,12 @@
   var splash = document.getElementById('site-splash');
   if (!splash) return;
 
-  // 生成随机水涟漪圆环（数量 6±3，即 3~9 个，位置随机，每个速度不同）
+  // 生成随机水涟漪圆环（数量 9±3，即 6~12 个，位置随机，每个速度不同）
   function buildRipples() {
     var host = splash.querySelector('.ripples');
     if (!host) return;
-    // 3 + [0..6] → 3~9
-    var count = 3 + Math.floor(Math.random() * 7);
+    // 6 + [0..6] → 6~12
+    var count = 6 + Math.floor(Math.random() * 7);
     for (var i = 0; i < count; i++) {
       var ripple = document.createElement('span');
       ripple.className = 'ripple';
