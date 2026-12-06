@@ -9,7 +9,7 @@
     if (!host) return;
     // 12 + [0..12] → 12~24
     var count = 12 + Math.floor(Math.random() * 13);
-    var groupSize = 3;        // 每组 3 个
+    var groupSize = 6;        // 每组 6 个（数量加倍）
     var groupInterval = 0.55; // 组间间隔：提前，前一组未消失就出现（重叠）
     var inGroupStep = 0.18;   // 组内逐个连续出现（第一个扩散后再出第二个）
     for (var i = 0; i < count; i++) {
