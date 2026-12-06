@@ -3,12 +3,12 @@
   var splash = document.getElementById('site-splash');
   if (!splash) return;
 
-  // 生成随机水涟漪圆环（数量 9±3，即 6~12 个，位置随机，每组 3-4 个顺序出现）
+  // 生成随机水涟漪圆环（数量翻倍：12~24 个，位置随机）
   function buildRipples() {
     var host = splash.querySelector('.ripples');
     if (!host) return;
-    // 6 + [0..6] → 6~12
-    var count = 6 + Math.floor(Math.random() * 7);
+    // 12 + [0..12] → 12~24
+    var count = 12 + Math.floor(Math.random() * 13);
     var groupSize = 3;        // 每组 3 个
     var groupInterval = 0.55; // 组间间隔：提前，前一组未消失就出现（重叠）
     var inGroupStep = 0.18;   // 组内逐个连续出现（第一个扩散后再出第二个）
