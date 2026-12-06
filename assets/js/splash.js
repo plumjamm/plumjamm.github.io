@@ -3,12 +3,14 @@
   var splash = document.getElementById('site-splash');
   if (!splash) return;
 
-  // 生成随机水涟漪圆环（数量 9±3，即 6~12 个，位置随机，每个速度不同）
+  // 生成随机水涟漪圆环（数量 9±3，即 6~12 个，位置随机，每组 3-4 个顺序出现）
   function buildRipples() {
     var host = splash.querySelector('.ripples');
     if (!host) return;
     // 6 + [0..6] → 6~12
     var count = 6 + Math.floor(Math.random() * 7);
+    var groupSize = 3;          // 每组同时出现 3 个（末组可能为 3-4 个）
+    var interval = 0.7;         // 相邻两组出现的间隔（秒）
     for (var i = 0; i < count; i++) {
       var ripple = document.createElement('span');
       ripple.className = 'ripple';
@@ -22,10 +24,11 @@
       }
       var ring = document.createElement('span');
       ring.className = 'ring';
-      // 每圈速度不同（0.9s ~ 2.1s）
-      ring.style.animationDuration = (0.9 + Math.random() * 1.2).toFixed(2) + 's';
-      // 同时出发，无延迟（统一扩散）
-      ring.style.animationDelay = '0s';
+      // 每圈速度不同（0.7s ~ 1.3s）
+      ring.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + 's';
+      // 分组顺序出现：未到轮次先隐藏（配合 CSS backwards 只显示起始小点）
+      var group = Math.floor(i / groupSize);
+      ring.style.animationDelay = (group * interval).toFixed(2) + 's';
       ripple.appendChild(ring);
       host.appendChild(ripple);
     }
@@ -39,12 +42,12 @@
     }, 750);
   }
 
-  // 等页面资源加载完成 + 最短展示时间
+  // 等页面资源加载完成 + 最短展示时间（让分组涟漪播几组）
   if (document.readyState === 'complete') {
-    setTimeout(dismiss, 900);
+    setTimeout(dismiss, 1800);
   } else {
     window.addEventListener('load', function () {
-      setTimeout(dismiss, 900);
+      setTimeout(dismiss, 1800);
     });
     // 兜底：最多 3.5 秒后一定消失，避免阻塞页面
     setTimeout(dismiss, 3500);
