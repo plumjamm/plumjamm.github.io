@@ -26,11 +26,19 @@
       var ring = document.createElement('span');
       ring.className = 'ring';
       // 每圈速度不同（0.7s ~ 1.3s）
-      ring.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + 's';
+      var dur = (0.7 + Math.random() * 0.6).toFixed(2);
+      ring.style.animationDuration = dur + 's';
       // 组内连续 + 各组重叠出现
       var group = Math.floor(i / groupSize);
       var order = i % groupSize;
-      ring.style.animationDelay = (order * inGroupStep + group * groupInterval).toFixed(2) + 's';
+      var delay = (order * inGroupStep + group * groupInterval).toFixed(2);
+      ring.style.animationDelay = delay + 's';
+      // 内部放大内芯：与圆环同步扩散
+      var core = document.createElement('span');
+      core.className = 'ring-core';
+      core.style.animationDuration = dur + 's';
+      core.style.animationDelay = delay + 's';
+      ring.appendChild(core);
       ripple.appendChild(ring);
       host.appendChild(ripple);
     }
