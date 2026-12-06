@@ -991,25 +991,12 @@ img {
   pointer-events: none;
 }
 
-.ripple-pos {
+/* 单个圆环（位置与速度由 JS 随机指定） */
+.ripple {
   position: absolute;
   width: 84px;
   height: 84px;
   transform: translate(-50%, -50%);
-}
-
-/* 6 个随机位置 */
-.ripple-pos.p1 { left: 88%; top: 24%; }
-.ripple-pos.p2 { left: 14%; top: 30%; }
-.ripple-pos.p3 { left: 26%; top: 74%; }
-.ripple-pos.p4 { left: 74%; top: 80%; }
-.ripple-pos.p5 { left: 9%;  top: 56%; }
-.ripple-pos.p6 { left: 90%; top: 60%; }
-
-/* 中心固定圆环 */
-.ripple-pos.ring-center {
-  left: 50%;
-  top: 50%;
 }
 
 .ring {
@@ -1018,27 +1005,8 @@ img {
   border-radius: 50%;
   border: 2px solid #ffffff;
   box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.25);
-  opacity: 0;
-  /* 差值混合：白环与白环相交处显示为黑色 */
   mix-blend-mode: difference;
-}
-
-/* 扩散的 6 个圆环（交错的延迟，各向四处散开） */
-.ripple-pos .ring {
   animation: rippleWave 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.ripple-pos.p1 .ring { animation-delay: 0s; }
-.ripple-pos.p2 .ring { animation-delay: 0.3s; }
-.ripple-pos.p3 .ring { animation-delay: 0.6s; }
-.ripple-pos.p4 .ring { animation-delay: 0.9s; }
-.ripple-pos.p5 .ring { animation-delay: 1.2s; }
-.ripple-pos.p6 .ring { animation-delay: 1.5s; }
-
-/* 中心圆环定住并轻微脉动 */
-.ripple-pos.ring-center .ring {
-  opacity: 1;
-  animation: centerPulse 2.4s ease-in-out infinite;
 }
 
 /* 图标淡入 */
@@ -1062,18 +1030,6 @@ img {
   100% {
     transform: scale(7);
     opacity: 0;
-  }
-}
-
-/* 中心圆圈脉动 */
-@keyframes centerPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 0.5;
   }
 }
 

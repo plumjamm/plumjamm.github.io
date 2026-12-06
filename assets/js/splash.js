@@ -1,7 +1,36 @@
-// 网站进入动画：短暂显示启动画面后淡出移除
+// 网站进入动画：随机水涟漪圆环 + 短暂展示后淡出移除
 (function () {
   var splash = document.getElementById('site-splash');
   if (!splash) return;
+
+  // 生成随机水涟漪圆环（数量 6±3，即 3~9 个，位置随机，每个速度不同）
+  function buildRipples() {
+    var host = splash.querySelector('.ripples');
+    if (!host) return;
+    // 3 + [0..6] → 3~9
+    var count = 3 + Math.floor(Math.random() * 7);
+    for (var i = 0; i < count; i++) {
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      // 第一个圆环从正中心扩散，其余随机位置
+      if (i === 0) {
+        ripple.style.left = '50%';
+        ripple.style.top = '50%';
+      } else {
+        ripple.style.left = (5 + Math.random() * 90).toFixed(1) + '%';
+        ripple.style.top = (5 + Math.random() * 90).toFixed(1) + '%';
+      }
+      var ring = document.createElement('span');
+      ring.className = 'ring';
+      // 每圈速度不同（1.6s ~ 3.2s）
+      ring.style.animationDuration = (1.6 + Math.random() * 1.6).toFixed(2) + 's';
+      // 交错出发时间
+      ring.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
+      ripple.appendChild(ring);
+      host.appendChild(ripple);
+    }
+  }
+  buildRipples();
 
   function dismiss() {
     splash.classList.add('fade-out');
