@@ -9,8 +9,9 @@
     if (!host) return;
     // 6 + [0..6] → 6~12
     var count = 6 + Math.floor(Math.random() * 7);
-    var groupSize = 3;          // 每组同时出现 3 个（末组可能为 3-4 个）
-    var interval = 0.7;         // 相邻两组出现的间隔（秒）
+    var groupSize = 3;        // 每组 3 个
+    var groupInterval = 0.55; // 组间间隔：提前，前一组未消失就出现（重叠）
+    var inGroupStep = 0.18;   // 组内逐个连续出现（第一个扩散后再出第二个）
     for (var i = 0; i < count; i++) {
       var ripple = document.createElement('span');
       ripple.className = 'ripple';
@@ -26,9 +27,10 @@
       ring.className = 'ring';
       // 每圈速度不同（0.7s ~ 1.3s）
       ring.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + 's';
-      // 分组顺序出现：未到轮次先隐藏（配合 CSS backwards 只显示起始小点）
+      // 组内连续 + 各组重叠出现
       var group = Math.floor(i / groupSize);
-      ring.style.animationDelay = (group * interval).toFixed(2) + 's';
+      var order = i % groupSize;
+      ring.style.animationDelay = (order * inGroupStep + group * groupInterval).toFixed(2) + 's';
       ripple.appendChild(ring);
       host.appendChild(ripple);
     }
