@@ -982,32 +982,64 @@ img {
   animation: splashLogo 0.8s ease-out 0.1s both;
 }
 
-/* 水涟漪：从图标向外扩散的多圈圆环 */
-.ripple {
+/* 水涟漪：多个白色圆环向随机方向扩散，相交处用差值混合变黑 */
+.ripples {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   z-index: 1;
-  display: grid;
-  place-items: center;
   pointer-events: none;
 }
 
-.ripple-ring {
+.ripple-pos {
   position: absolute;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  border: 2px solid rgba(90, 220, 255, 0.6);
-  box-shadow: inset 0 0 14px rgba(90, 220, 255, 0.22);
-  opacity: 0;
-  /* 非线性（减速）放大 */
-  animation: rippleWave 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%);
 }
 
-.ripple-ring.r1 { animation-delay: 0s; }
-.ripple-ring.r2 { animation-delay: 0.35s; }
-.ripple-ring.r3 { animation-delay: 0.7s; }
-.ripple-ring.r4 { animation-delay: 1.05s; }
+/* 6 个随机位置 */
+.ripple-pos.p1 { left: 88%; top: 24%; }
+.ripple-pos.p2 { left: 14%; top: 30%; }
+.ripple-pos.p3 { left: 26%; top: 74%; }
+.ripple-pos.p4 { left: 74%; top: 80%; }
+.ripple-pos.p5 { left: 9%;  top: 56%; }
+.ripple-pos.p6 { left: 90%; top: 60%; }
+
+/* 中心固定圆环 */
+.ripple-pos.ring-center {
+  left: 50%;
+  top: 50%;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  /* 差值混合：白环与白环相交处显示为黑色 */
+  mix-blend-mode: difference;
+}
+
+/* 扩散的 6 个圆环（交错的延迟，各向四处散开） */
+.ripple-pos .ring {
+  animation: rippleWave 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ripple-pos.p1 .ring { animation-delay: 0s; }
+.ripple-pos.p2 .ring { animation-delay: 0.3s; }
+.ripple-pos.p3 .ring { animation-delay: 0.6s; }
+.ripple-pos.p4 .ring { animation-delay: 0.9s; }
+.ripple-pos.p5 .ring { animation-delay: 1.2s; }
+.ripple-pos.p6 .ring { animation-delay: 1.5s; }
+
+/* 中心圆环定住并轻微脉动 */
+.ripple-pos.ring-center .ring {
+  opacity: 1;
+  animation: centerPulse 2.4s ease-in-out infinite;
+}
 
 /* 图标淡入 */
 @keyframes splashLogo {
@@ -1015,21 +1047,33 @@ img {
   to { opacity: 1; transform: scale(1); }
 }
 
-/* 水涟漪扩散：非线性减速放大，渐隐 */
+/* 向外扩散的水涟漪：非线性减速放大，渐隐 */
 @keyframes rippleWave {
   0% {
-    transform: scale(0.15);
+    transform: scale(0.12);
     opacity: 0;
   }
-  12% {
-    opacity: 0.9;
+  10% {
+    opacity: 0.95;
   }
   35% {
-    opacity: 0.5;
+    opacity: 0.55;
   }
   100% {
-    transform: scale(9);
+    transform: scale(7);
     opacity: 0;
+  }
+}
+
+/* 中心圆圈脉动 */
+@keyframes centerPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.5;
   }
 }
 
