@@ -45,5 +45,7 @@ tree_categories:
             url: /代码/c++/2/
           - title: 变量和数据类型
             url: /代码/c++/3/
+          - title: 运算符与表达式
+            url: /代码/c++/4/
   - name: 早苗の美图
   - name: 随笔
